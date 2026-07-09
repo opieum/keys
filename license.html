@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>License Key</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        body {
+            background: #0a0a0a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: #141414;
+            padding: 40px;
+            border-radius: 16px;
+            width: 380px;
+            border: 1px solid #2a2a2a;
+            text-align: center;
+        }
+        .container h1 {
+            color: #00ff88;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        .container p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        input {
+            width: 100%;
+            padding: 14px;
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+        }
+        input:focus {
+            border-color: #5865F2;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #5865F2;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: 0.2s;
+        }
+        button:hover {
+            background: #4752C4;
+        }
+        .error {
+            color: #ff6b6b;
+            margin-top: 12px;
+            display: none;
+        }
+        .success {
+            color: #3BA55D;
+            margin-top: 12px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔑 Enter License Key</h1>
+        <p>Enter your license key to continue</p>
+        <input type="text" id="keyInput" placeholder="Enter key..." autocomplete="off">
+        <button onclick="checkKey()">Unlock</button>
+        <div class="error" id="errorMsg">❌ Invalid key. Please try again.</div>
+        <div class="success" id="successMsg">✅ Access granted! Redirecting...</div>
+    </div>
+
+    <script>
+        // ============================================================
+        // THE KEY (only "thord" works)
+        // ============================================================
+        const VALID_KEY = "thord";
+
+        // ============================================================
+        // CHECK FUNCTION
+        // ============================================================
+        function checkKey() {
+            const input = document.getElementById('keyInput').value.trim();
+            const error = document.getElementById('errorMsg');
+            const success = document.getElementById('successMsg');
+
+            // Hide previous messages
+            error.style.display = 'none';
+            success.style.display = 'none';
+
+            if (!input) {
+                error.textContent = '❌ Please enter a key.';
+                error.style.display = 'block';
+                return;
+            }
+
+            if (input === VALID_KEY) {
+                success.style.display = 'block';
+                // Redirect after 1.5 seconds
+                setTimeout(() => {
+                    // Change this URL to your actual dashboard
+                    window.location.href = 'https://example.com/dashboard';
+                }, 1500);
+            } else {
+                error.textContent = '❌ Invalid key. Please try again.';
+                error.style.display = 'block';
+                document.getElementById('keyInput').value = '';
+                document.getElementById('keyInput').focus();
+            }
+        }
+
+        // Enter key support
+        document.getElementById('keyInput').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') checkKey();
+        });
+    </script>
+</body>
+</html>
